@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        @apply scroll-smooth text-base antialiased;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+    }
+
+    body {
+        @apply bg-white font-sans font-medium leading-relaxed text-crict-black;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        @apply font-display font-extrabold tracking-tight text-crict-black;
+    }
+
+    p {
+        @apply font-medium text-crict-ink;
+    }
+}
+
+@layer components {
+    .eyebrow {
+        @apply font-display text-xs font-bold uppercase tracking-[0.14em] text-crict-blue md:text-sm;
+    }
+
+    .display-title {
+        @apply font-display text-2xl font-extrabold tracking-tight text-crict-black md:text-3xl lg:text-4xl;
+    }
+
+    .body-copy {
+        @apply text-base font-medium leading-relaxed text-crict-ink;
+    }
+
+    .chip-label {
+        @apply font-display text-base font-bold md:text-lg;
+    }
+
+    .section-pad {
+        @apply px-5 py-12 md:px-6 md:py-16;
+    }
+
+    .section-soft {
+        @apply border-b border-crict-border bg-white;
+    }
+
+    .section-alt {
+        @apply border-b border-crict-border bg-white;
+    }
+
+    .card-premium {
+        @apply relative overflow-hidden rounded-[1.75rem] border border-crict-border bg-white shadow-card transition duration-300;
+    }
+
+    .card-premium::before,
+    .card-accent::before {
+        content: '';
+        @apply absolute inset-x-0 top-0 z-10 h-1 origin-left scale-x-0 bg-crict-blue transition duration-300;
+    }
+
+    .card-premium:hover {
+        @apply -translate-y-1 border-crict-blue shadow-lift;
+    }
+
+    .card-premium:hover::before,
+    .card-accent:hover::before,
+    .card-accent.is-active::before {
+        @apply scale-x-100;
+    }
+
+    .card-accent {
+        @apply relative overflow-hidden;
+    }
+
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl bg-crict-blue px-5 py-2.5 font-display text-sm font-bold text-white shadow-soft transition duration-300 hover:-translate-y-0.5 hover:bg-crict-blue-dark hover:shadow-lift;
+    }
+
+    .btn-outline {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-crict-black/15 bg-white px-5 py-2.5 font-display text-sm font-bold text-crict-black transition duration-300 hover:-translate-y-0.5 hover:border-crict-blue hover:text-crict-blue;
+    }
+
+    .hover-lift {
+        @apply transition-all duration-300 ease-out;
+    }
+
+    .hover-lift:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 40px -20px rgba(17, 24, 39, 0.14);
+    }
+
+    .hover-btn {
+        @apply transition-all duration-300 ease-out;
+    }
+
+    .hover-btn:hover {
+        transform: translateY(-2px);
+    }
+
+    .hover-glow:hover {
+        box-shadow: 0 0 0 1px rgba(30, 95, 200, 0.12), 0 16px 32px -16px rgba(17, 24, 39, 0.12);
+    }
+}
+
+#section-transition {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: #ffffff;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+#section-transition.is-active {
+    pointer-events: all;
+    opacity: 1;
+}
